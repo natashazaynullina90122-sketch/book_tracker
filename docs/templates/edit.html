@@ -1,0 +1,56 @@
+<html>
+<head>
+    <title>Редактировать книгу</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .container { max-width: 500px; margin: 0 auto; }
+        input, select { padding: 8px; width: 200px; }
+    </style>
+    <script>
+        function showRating() {
+            var status = document.getElementById('status').value;
+            var ratingDiv = document.getElementById('ratingDiv');
+            ratingDiv.style.display = status === 'прочитано' ? 'block' : 'none';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Редактировать книгу</h1>
+        <form method="POST">
+            <div>
+                <label>Название:</label>
+                <input type="text" name="title" value="{{ book['title'] }}" required>
+            </div>
+            <div>
+                <label>Автор:</label>
+                <input type="text" name="author" value="{{ book['author'] }}" required>
+            </div>
+            <div>
+                <label>Жанр:</label>
+                <input type="text" name="genre" value="{{ book['genre'] }}">
+            </div>
+            <div>
+                <label>Страниц:</label>
+                <input type="number" name="pages" value="{{ book['pages'] }}">
+            </div>
+            <div>
+                <label>Статус:</label>
+                <select id="status" name="status" onchange="showRating()">
+                    <option value="хочу" {% if book['status'] == 'хочу' %}selected{% endif %}>Хочу прочитать</option>
+                    <option value="читаю" {% if book['status'] == 'читаю' %}selected{% endif %}>Читаю</option>
+                    <option value="прочитано" {% if book['status'] == 'прочитано' %}selected{% endif %}>Прочитано</option>
+                </select>
+            </div>
+            <div id="ratingDiv" {% if book['status'] != 'прочитано' %}style="display:none"{% endif %}>
+                <label>Оценка (1-5):</label>
+                <input type="number" name="rating" min="1" max="5" value="{{ book['rating'] }}">
+            </div>
+            <div>
+                <button type="submit">Сохранить</button>
+            </div>
+        </form>
+        <a href="/">На главную</a>
+    </div>
+</body>
+</html>

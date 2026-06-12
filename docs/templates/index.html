@@ -1,0 +1,35 @@
+<html>
+<head>
+    <title>Трекер книг</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>📚 Мои книги</h1>
+    
+    <div class="filters">
+        <a href="/"><button>Все</button></a>
+        <a href="/filter/хочу"><button>Хочу прочитать</button></a>
+        <a href="/filter/читаю"><button>Читаю</button></a>
+        <a href="/filter/прочитано"><button>Прочитано</button></a>
+    </div>
+    
+    <form action="/search" method="get">
+        <input type="text" name="q" placeholder="Поиск">
+        <button type="submit">Найти</button>
+    </form>
+    
+    <p><a href="/add" class="add-link">Добавить книгу</a></p>
+    
+    {% for book in books %}
+    <div class="book">
+        <h3>{{ book['title'] }}</h3>
+        <p>Автор: {{ book['author'] }}</p>
+        <p>Статус: {{ book['status'] }}</p>
+        {% if book['rating'] %}
+            <p>Оценка: {{ book['rating'] }}/5</p>
+        {% endif %}
+        <a href="/book/{{ book['id'] }}">Подробнее</a>
+    </div>
+    {% endfor %}
+</body>
+</html>

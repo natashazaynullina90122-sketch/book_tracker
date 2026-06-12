@@ -1,0 +1,22 @@
+<html>
+<head>
+    <title>{{ book['title'] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>{{ book['title'] }}</h1>
+    <div class="info">
+        <p><strong>Автор:</strong> {{ book['author'] }}</p>
+        <p><strong>Жанр:</strong> {{ book['genre'] }}</p>
+        <p><strong>Страниц:</strong> {{ book['pages'] }}</p>
+        <p><strong>Статус:</strong> {{ book['status'] }}</p>
+        {% if book['rating'] %}
+            <p><strong>Оценка:</strong> {{ book['rating'] }}/5</p>
+        {% endif %}
+    </div>
+    <a href="/edit/{{ book['id'] }}">Редактировать</a>
+    <a href="/delete/{{ book['id'] }}" onclick="return confirm('Точно удалить?')">Удалить</a>
+    <br><br>
+    <a href="/">На главную</a>
+</body>
+</html>

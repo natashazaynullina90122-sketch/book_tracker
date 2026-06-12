@@ -1,0 +1,56 @@
+<html>
+<head>
+    <title>Добавить книгу</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .container { max-width: 500px; margin: 0 auto; }
+        input, select { padding: 8px; width: 200px; }
+    </style>
+    <script>
+        function showRating() {
+            var status = document.getElementById('status').value;
+            var ratingDiv = document.getElementById('ratingDiv');
+            ratingDiv.style.display = status === 'прочитано' ? 'block' : 'none';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Добавить книгу</h1>
+        <form method="POST">
+            <div>
+                <label>Название:</label>
+                <input type="text" name="title" required>
+            </div>
+            <div>
+                <label>Автор:</label>
+                <input type="text" name="author" required>
+            </div>
+            <div>
+                <label>Жанр:</label>
+                <input type="text" name="genre">
+            </div>
+            <div>
+                <label>Страниц:</label>
+                <input type="number" name="pages">
+            </div>
+            <div>
+                <label>Статус:</label>
+                <select id="status" name="status" onchange="showRating()">
+                    <option value="хочу">Хочу прочитать</option>
+                    <option value="читаю">Читаю</option>
+                    <option value="прочитано">Прочитано</option>
+                </select>
+            </div>
+            <div id="ratingDiv" style="display:none">
+                <label>Оценка (1-5):</label>
+                <input type="number" name="rating" min="1" max="5">
+            </div>
+            <div>
+                <button type="submit">Сохранить</button>
+            </div>
+        </form>
+        <a href="/">На главную</a>
+    </div>
+</body>
+</html>
